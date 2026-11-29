@@ -536,14 +536,14 @@ h1, .sh h2, .page-title, .closing h2, .area-h { font-family: var(--serif); font-
 .plist em { font-style: normal; font-size: .84rem; color: var(--muted); }
 .plist-kw { display: inline-flex; align-items: center; gap: 6px; font-size: .86rem; color: var(--sky); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; white-space: nowrap; }
 @media (max-width: 760px) { .plist li { grid-template-columns: 34px 1fr; } .plist li > a:first-of-type { grid-template-columns: 1fr; } .plist-kw { grid-column: 2; justify-self: start; margin: -6px 0 16px; } }
-.flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(255,255,255,.28); }
-.flow li { padding: 26px 22px 6px 0; border-right: 1px solid rgba(255,255,255,.14); margin-right: 22px; }
-.flow li:last-child { border-right: 0; margin-right: 0; }
-.flow span { font-family: var(--mono); font-size: .8rem; color: #e39a86; letter-spacing: .1em; }
-.flow h3 { margin: 10px 0 8px; font-size: 1.14rem; color: #fff; }
-.flow p { margin: 0; font-size: .94rem; color: rgba(255,255,255,.74); }
-@media (max-width: 860px) { .flow { grid-template-columns: 1fr 1fr; } .flow li { border-right: 0; margin-right: 12px; } }
-@media (max-width: 480px) { .flow { grid-template-columns: 1fr; } }
+.flow4 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(255,255,255,.28); }
+.flow4 li { padding: 26px 22px 6px 0; border-right: 1px solid rgba(255,255,255,.14); margin-right: 22px; }
+.flow4 li:last-child { border-right: 0; margin-right: 0; }
+.flow4 span { font-family: var(--mono); font-size: .8rem; color: #e39a86; letter-spacing: .1em; }
+.flow4 h3 { margin: 10px 0 8px; font-size: 1.14rem; color: #fff; }
+.flow4 p { margin: 0; font-size: .94rem; color: rgba(255,255,255,.74); }
+@media (max-width: 860px) { .flow4 { grid-template-columns: 1fr 1fr; } .flow4 li { border-right: 0; margin-right: 12px; } }
+@media (max-width: 480px) { .flow4 { grid-template-columns: 1fr; } }
 .rail { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; scrollbar-width: thin; }
 .rail figure { margin: 0; flex: 0 0 min(72vw, 340px); scroll-snap-align: start; }
 .rail figure:nth-child(3n+1) { flex-basis: min(84vw, 460px); }
@@ -561,7 +561,6 @@ h1, .sh h2, .page-title, .closing h2, .area-h { font-family: var(--serif); font-
 @media (max-width: 860px) { .hubs { grid-template-columns: 1fr; gap: 34px; } }
 .home-qna { margin-top: 44px; }
 .ray-article section { position: relative; }
-.ray-no { display: block; font-family: var(--mono); font-size: .78rem; letter-spacing: .12em; color: var(--sky); margin-bottom: 6px; }
 .x-updated { margin: 28px 0 0; font-size: .84rem; color: var(--muted); }
 .area-sub { padding: 18px 0 6px; border-top: 1px solid var(--line); }
 .area-sub h3 { margin: 0 0 6px; font-size: 1.04rem; color: var(--navy); }

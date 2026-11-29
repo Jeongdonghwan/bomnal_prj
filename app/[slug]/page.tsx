@@ -86,7 +86,6 @@ export default function KeywordPage({ params }: { params: { slug: string } }) {
         <article className="ray-article">
           {r.sections.map((x, i) => (
             <section key={x.h} data-reveal>
-              <span className="ray-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <h2>{x.h}</h2>
               <p>{x.p}</p>
             </section>

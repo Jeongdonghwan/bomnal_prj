@@ -42,6 +42,9 @@ def num(v):
 
 def clean(name):  # 단지명: 끝의 '아파트' 떼기, 공백 정리
     n = re.sub(r'\s+', ' ', name).strip()
+    n = re.sub(r'\s*입주자대표회의$', '', n)          # K-apt 에 관리 주체 이름으로 등록된 단지
+    n = re.sub(r'\s*\([^)]*\)\s*', ' ', n).strip()   # (살구마을)·(65BL)·(Y CITY) 같은 괄호 설명
+    n = n.replace(',', '·')
     n = re.sub(r'\s*아파트$', '', n)
     return n
 

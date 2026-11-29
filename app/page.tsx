@@ -76,7 +76,7 @@ export default function Home() {
       <section className="sec band">
         <div className="wrap">
           <SectionHead no="02" title="예약부터 설치까지" sub="실측·제작·시공·사후 관리를 외주 없이 직접 한다고 블로그에 적어 둔 순서입니다." />
-          <ol className="flow">
+          <ol className="flow4">
             {FLOW.map((x, i) => <li key={x.t} data-reveal><span>{String(i + 1).padStart(2, '0')}</span><h3>{x.t}</h3><p>{x.d}</p></li>)}
           </ol>
         </div>

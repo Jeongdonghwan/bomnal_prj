@@ -51,9 +51,9 @@ export default function ServicePage({ params }: { params: { svc: string } }) {
 
       <div className="wrap ray">
         <article className="ray-article">
-          <section data-reveal><span className="ray-no" aria-hidden="true">01</span><h2>{s.name}, 어떤 제품인가</h2><p>{s.what.map((f) => f(HERE)).filter((x) => !x.includes('가까운')).slice(0, 4).join(' ')}</p></section>
-          <section data-reveal><span className="ray-no" aria-hidden="true">02</span><h2>{s.name} 고를 때 확인할 것</h2><p>{s.check.slice(0, 4).map((f) => f(HERE)).join(' ')}</p></section>
-          <section data-reveal><span className="ray-no" aria-hidden="true">03</span><h2>같이 다는 조합</h2><p>{s.pair.map((f) => f(HERE)).filter((x) => !x.includes('주변')).join(' ')}</p></section>
+          <section data-reveal><h2>{s.name}, 어떤 제품인가</h2><p>{s.what.map((f) => f(HERE)).filter((x) => !x.includes('가까운')).slice(0, 4).join(' ')}</p></section>
+          <section data-reveal><h2>{s.name} 고를 때 확인할 것</h2><p>{s.check.slice(0, 4).map((f) => f(HERE)).join(' ')}</p></section>
+          <section data-reveal><h2>같이 다는 조합</h2><p>{s.pair.map((f) => f(HERE)).filter((x) => !x.includes('주변')).join(' ')}</p></section>
         </article>
 
         {shots.length > 0 && <div className="shots ray-shots">

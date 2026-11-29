@@ -49,7 +49,7 @@ export default function Cases() {
                 </div>
                 <div>
                   <p className="meta">{String(i + 1).padStart(2, '0')} · {fmt(k.date)} · {k.where}</p>
-                  <h2>{k.post}</h2>
+                  <h2>{k.where} {Array.from(new Set(g.map((c) => c.space))).slice(0, 2).join(' · ')}</h2>
                   <ul className="case-scenes">{g.map((c) => <li key={c.id}>{c.scene}</li>)}</ul>
                   <p className="meta">관련 상품: {Array.from(new Set(g.flatMap((c) => c.tags))).filter((t) => t !== 'top').join(' · ')}</p>
                   <p>

@@ -4,7 +4,7 @@
   [{"src": "<글번호>_<n>", "space": "짧은 제목", "scene": "장면 한 문장", "where": "현장 표기(글에 나온 것)", "city": "시군 또는 null",
     "place": "places.json 키 또는 null", "tags": ["서비스 키", "top"]}]
 뺀 사진: 사람 얼굴·전화번호·차량번호가 보이는 것, 제조사 홍보 이미지·글자 배너, 흐린 사진.
-tags = lib/compose.ts SVC 키(난방·분배기·보일러·온수기·누수·해빙·하수구·배관·위생기구·욕실·집수리·단열지붕) + 'top'(페이지 상단에 쓸 만한 가로 사진)
+tags = lib/compose.ts SVC 키(커튼·암막·쉬폰·이중·형상기억·전동·블라인드·콤비·우드·알루미늄·롤스크린·쉐이드·상가) + 'top'(페이지 상단에 쓸 만한 가로 사진)
 """
 import json
 from pathlib import Path
@@ -17,7 +17,7 @@ shots = json.loads((ROOT / 'source' / 'cases_src.json').read_text(encoding='utf-
 posts = {}
 for f in (ROOT / 'source' / 'blog').glob('2*.json'):
     d = json.loads(f.read_text(encoding='utf-8'))
-    posts[d['logNo']] = d
+    posts[str(d['logNo'])] = d
 
 cases = []
 OUT.mkdir(parents=True, exist_ok=True)
@@ -32,6 +32,6 @@ for i, s in enumerate(shots, 1):
     p = posts[log]
     cases.append(dict(id=cid, logNo=log, date=p['date'], where=s['where'], city=s.get('city'), place=s.get('place'),
                       post=p['title'][:60], space=s['space'], scene=s['scene'], tags=s['tags'], w=im.width, h=im.height,
-                      url=f'https://blog.naver.com/jin3652/{log}'))
+                      url=f'https://blog.naver.com/tear4545/{log}'))
 (ROOT / 'data' / 'cases.json').write_text(json.dumps({'cases': cases}, ensure_ascii=False, indent=1), encoding='utf-8')
 print('사진', len(cases), '글', len({c['logNo'] for c in cases}))
