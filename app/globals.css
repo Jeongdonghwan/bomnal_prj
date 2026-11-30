@@ -128,7 +128,6 @@ h1, h2, h3 { letter-spacing: -0.035em; line-height: 1.3; }
 @media (max-width: 900px) {
   .hero { padding: 56px 0 48px; }
   .ptop-bg, .ptop::after { width: 100%; }
-  .ptop::after { background: linear-gradient(180deg, rgba(24,33,29,.86) 0%, rgba(24,33,29,.78) 100%); }
   .hero-specs { grid-template-columns: 1fr; margin-top: 40px; }
   .hero-specs div + div { border-left: 0; border-top: 1px solid var(--line); }
   .hero-specs div { grid-template-columns: 60px 1fr; padding: 14px 16px; }
@@ -409,7 +408,7 @@ p.center { margin: 32px 0 0; }
 .hero-cta a { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: var(--r); text-decoration: none; transition: transform .25s var(--ease), filter .25s; }
 .hero-cta a:hover { filter: brightness(1.06); } .hero-cta a:active { transform: scale(.98); }
 .hc-ico { flex: none; width: 42px; height: 42px; border-radius: var(--r); display: grid; place-items: center; }
-.hc-call { background: linear-gradient(120deg, #ffb27a, var(--sky) 60%, #e0611a); color: var(--deep); box-shadow: 0 10px 26px -10px rgba(181,83,60,.7); }
+.hc-call { background: var(--sky); color: #fff; }
 .hc-call .hc-ico { background: rgba(255,255,255,.4); }
 .hc-call small { display: block; font-size: .8rem; font-weight: 700; }
 .hc-call b { display: block; font-size: 1.14rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; white-space: nowrap; }
