@@ -611,8 +611,8 @@ h1, .sh h2, .page-title, .closing h2, .area-h { font-family: var(--serif); font-
 .hero-full::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24,33,29,.5) 0%, rgba(24,33,29,.08) 26%, rgba(24,33,29,.12) 48%, rgba(24,33,29,.82) 100%); }
 .hf-in { position: relative; z-index: 2; width: 100%; padding-top: 140px; padding-bottom: 72px; }
 .hf-eyebrow { margin: 0 0 18px; font-size: .74rem; letter-spacing: .32em; color: rgba(255,255,255,.78); }
-.hero-full h1 { margin: 0; font-size: clamp(2.2rem, 5.6vw, 4.5rem); font-weight: 600; line-height: 1.18; letter-spacing: -.04em; animation: fade 1s .1s var(--ease) both; }
-.hero-full h1 > span:first-child { display: block; }
+.hf-h { margin: 0; font-size: clamp(2.2rem, 5.6vw, 4.5rem); font-weight: 600; line-height: 1.18; letter-spacing: -.04em; animation: fade 1s .1s var(--ease) both; }
+.hf-h > span:first-child { display: block; }
 .hero-full .hero-sub { display: block; margin-top: 16px; font-family: 'Pretendard Variable', Pretendard, sans-serif; font-size: clamp(1rem, 1.6vw, 1.25rem); font-weight: 500; letter-spacing: -.01em; color: rgba(255,255,255,.88); }
 .hero-full .hc-sms { color: #fff; border-color: rgba(255,255,255,.6); } .hero-full .btn-text { color: #fff; }
 @media (max-width: 760px) { .hf-in { padding-bottom: 40px; } }
@@ -682,3 +682,29 @@ html:not(.scrolled) body:has(.hero-full) .sticky-bar { transform: translateY(100
 .faq-line details { background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 0; margin: 0; }
 .faq-line summary { padding: 24px 44px 24px 0; font-size: 1.1rem; }
 @media (max-width: 860px) { .faq2 { grid-template-columns: 1fr; } .faq2-side { position: static; } .faq2 .faq-line { order: 2; } }
+
+/* ---------- 히어로 시안 B (2026-11-30) — 밝은 바탕 + 큰 명조 제목 + 사진 두 장 겹침 + 사실 세 칸 ---------- */
+.sian-bar { margin: 0; padding: 14px 24px; background: #111; color: #fff; font-family: inherit; font-size: 1rem; font-weight: 700; letter-spacing: 0; text-align: center; }
+.hv { background: var(--mist); color: var(--ink); overflow: hidden; }
+.hv-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 72px; align-items: center; padding-top: 84px; padding-bottom: 96px; }
+.hv-eyebrow { margin: 0 0 22px; font-size: .74rem; letter-spacing: .32em; color: var(--sky); }
+.hv-h { margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(2.5rem, 5.6vw, 4.6rem); line-height: 1.16; letter-spacing: -.045em; color: var(--navy); animation: fade 1s var(--ease) both; }
+.hv-h > span:first-child { display: block; }
+.hv-h .hero-sub { display: block; margin-top: 20px; font-family: 'Pretendard Variable', Pretendard, sans-serif; font-size: clamp(1rem, 1.7vw, 1.3rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.5; color: var(--sky); }
+.hv-lead { margin: 22px 0 0; max-width: 460px; font-size: 1.04rem; line-height: 1.85; color: #333d38; }
+.hv .hc-sms { color: var(--navy); border-color: var(--navy); } .hv .btn-text { color: var(--navy); }
+.hv-facts { margin: 44px 0 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; border-top: 1px solid var(--ink); }
+.hv-facts div { padding: 16px 36px 0 0; } .hv-facts div + div { padding-left: 28px; border-left: 1px solid var(--line); }
+.hv-facts dt { font-size: .78rem; letter-spacing: .14em; color: var(--muted); } .hv-facts dd { margin: 4px 0 0; font-weight: 700; color: var(--navy); }
+.hv-ph { position: relative; padding: 0 0 72px 64px; }
+.hv-ph figure { margin: 0; position: relative; }
+.hv-ph img { width: 100%; object-fit: cover; animation: settle 2.4s var(--ease) both; }
+.hv-p1 img { aspect-ratio: 5 / 6; } .hv-p1 { overflow: hidden; }
+.hv-p2 { position: absolute !important; left: 0; bottom: 0; width: 46%; border: 8px solid var(--mist); overflow: hidden; } .hv-p2 img { aspect-ratio: 4 / 3; }
+.hv-ph figcaption { position: absolute; right: 0; bottom: 0; padding: 7px 14px; background: var(--navy); color: #fff; font-size: .8rem; }
+.hv-p2 figcaption { left: 0; right: auto; }
+@media (max-width: 900px) {
+  .hv-grid { grid-template-columns: 1fr; gap: 28px; padding-top: 0; padding-bottom: 52px; }
+  .hv-ph { order: -1; margin: 0 -16px; padding: 0 0 44px 0; } .hv-p1 img { aspect-ratio: 5 / 4; } .hv-p2 { left: 16px; width: 44%; border-width: 6px; }
+  .hv-facts { grid-template-columns: 1fr; } .hv-facts div, .hv-facts div + div { padding: 12px 0; border-left: 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; } .hv-facts dd { margin: 0; }
+}

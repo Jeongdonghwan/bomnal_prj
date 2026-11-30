@@ -6,6 +6,7 @@ import { getPosts, postPath } from '../lib/blog';
 import { getQnas, qnaPath } from '../lib/qna';
 import { BRAND, BUSINESS, shareMeta } from '../lib/site';
 import { faqJsonLd, itemListJsonLd } from '../lib/jsonld';
+import { HeroA } from '../components/Hero';
 import { Actions, CaseImg, IconArrow, JsonLd, SectionHead, casesByTag } from '../components/Common';
 
 const HOME_TITLE = `${BRAND} | 수원·동탄 커튼·블라인드 맞춤 제작`;
@@ -26,7 +27,6 @@ const FAQ = [
   { q: '커튼과 블라인드를 같이 맞출 수 있나요?', a: '맞출 수 있습니다. 한 번 방문에 집 전체 창을 재고, 방마다 커튼과 블라인드를 나눠 견적을 냅니다.' },
 ];
 
-const HERO = { w: 1382, h: 778 };
 // 큰 사진 타일 — 사진은 블로그 시공 후기에서 고른 것
 const TILES = [
   { k: '커튼', en: 'Curtain', t: '커튼', d: '맞춤·암막·쉬폰·이중·형상기억·전동', photo: 'w083' },
@@ -65,14 +65,7 @@ export default function Home() {
     <main>
       <JsonLd data={[faqJsonLd(FAQ), itemListJsonLd(carousel.map((p) => ({ name: p.kw, path: pageEncodedPath(p) })))]} />
 
-      <section className="hero-full">
-        <div className="hf-bg"><img src="/img/hero-home.webp" alt={`${BRAND} 시공 사진 - 거실 이중커튼`} width={HERO.w} height={HERO.h} /></div>
-        <div className="wrap hf-in">
-          <p className="hf-eyebrow">CURTAIN · BLIND — SUWON · DONGTAN</p>
-          <h1><span>수원·동탄 커튼·블라인드</span>{' '}<span className="hero-sub">샘플을 들고 가서 창마다 재고 맞춥니다</span></h1>
-          <Actions blog />
-        </div>
-      </section>
+      <HeroA />
 
       <section className="sec statement">
         <div className="wrap st-grid" data-reveal>
