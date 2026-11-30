@@ -6,7 +6,7 @@ import { getPosts, postPath } from '../lib/blog';
 import { getQnas, qnaPath } from '../lib/qna';
 import { BRAND, BUSINESS, shareMeta } from '../lib/site';
 import { faqJsonLd, itemListJsonLd } from '../lib/jsonld';
-import { Actions, CaseImg, IconArrow, JsonLd, PhotoTop, SectionHead, casesByTag, pickPhoto } from '../components/Common';
+import { Actions, CaseImg, IconArrow, JsonLd, SectionHead, casesByTag } from '../components/Common';
 
 const HOME_TITLE = `${BRAND} | 수원·동탄 커튼·블라인드 맞춤 제작`;
 const HOME_DESC = '수원·동탄 맞춤 커튼, 암막커튼, 차르르커튼, 콤비·우드·알루미늄 블라인드. 샘플을 들고 가는 무료 방문 실측과 견적.';
@@ -26,9 +26,13 @@ const FAQ = [
   { q: '커튼과 블라인드를 같이 맞출 수 있나요?', a: '맞출 수 있습니다. 한 번 방문에 집 전체 창을 재고, 방마다 커튼과 블라인드를 나눠 견적을 냅니다.' },
 ];
 
-const GROUPS = [
-  { t: '커튼', from: 0, to: 6, photo: 'w083' },
-  { t: '블라인드', from: 6, to: 12, photo: 'w043' },
+const HERO = { w: 1382, h: 778 };
+// 큰 사진 타일 — 사진은 블로그 시공 후기에서 고른 것
+const TILES = [
+  { k: '커튼', en: 'Curtain', t: '커튼', d: '맞춤·암막·쉬폰·이중·형상기억·전동', photo: 'w083' },
+  { k: '블라인드', en: 'Blind', t: '블라인드', d: '콤비·우드·알루미늄', photo: 'w043' },
+  { k: '쉐이드', en: 'Roll Screen · Shade', t: '롤스크린·쉐이드', d: '롤스크린·트리플쉐이드·유니슬랫·버티컬', photo: 'w098' },
+  { k: '상가', en: 'Office · Shop', t: '상가·사무실', d: '사무실·상가·공공기관 창', photo: 'w105' },
 ];
 
 const FLOW = [
@@ -61,27 +65,37 @@ export default function Home() {
     <main>
       <JsonLd data={[faqJsonLd(FAQ), itemListJsonLd(carousel.map((p) => ({ name: p.kw, path: pageEncodedPath(p) })))]} />
 
-      <PhotoTop photo={pickPhoto('home')} className="hero hero-home">
-        <div className="hero-text">
-          <p className="hero-cat">수원 영통 매장 · 수원·동탄 방문 실측</p>
+      <section className="hero-full">
+        <div className="hf-bg"><img src="/img/hero-home.webp" alt={`${BRAND} 시공 사진 - 거실 이중커튼`} width={HERO.w} height={HERO.h} /></div>
+        <div className="wrap hf-in">
+          <p className="hf-eyebrow">CURTAIN · BLIND — SUWON · DONGTAN</p>
           <h1><span>수원·동탄 커튼·블라인드</span>{' '}<span className="hero-sub">샘플을 들고 가서 창마다 재고 맞춥니다</span></h1>
-          <p className="hero-lead">{BRAND}은 수원시 {BUSINESS.streetAddress}에 매장을 둔 커튼·블라인드 맞춤 제작 업체입니다. 전화로 예약하시면 댁으로 방문해 실측하고, 견적까지 무료로 드립니다.</p>
           <Actions blog />
         </div>
-      </PhotoTop>
+      </section>
 
-      <section className="sec">
+      <section className="sec statement">
+        <div className="wrap st-grid" data-reveal>
+          <h2>매장에서 고르셔도,<br />치수는 댁에서 다시 잽니다.</h2>
+          <div>
+            <p>{BRAND}은 수원시 {BUSINESS.streetAddress}에 매장을 둔 커튼·블라인드 맞춤 제작 업체입니다. 창마다 크기와 커튼박스 깊이가 달라, 샘플을 들고 방문해 설치할 창을 하나씩 잽니다.</p>
+            <p>실측과 견적은 무료이고, 전화로 예약하시면 수원 전 지역과 화성 동탄으로 방문합니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec sec-tiles">
         <div className="wrap">
           <SectionHead no="01" title="다루는 상품" sub="네이버 플레이스 메뉴와 블로그 시공 후기에 있는 상품만 적었습니다." />
-          <div className="pgroups" data-reveal>
-            {GROUPS.map((g) => (
-              <div key={g.t}>
-                <figure className="pg-ph"><CaseImg id={g.photo} /><figcaption>{g.t}</figcaption></figure>
-                <ol className="plist" style={{ counterReset: `pl ${g.from}` }}>{SVC_ORDER.slice(g.from, g.to).map(row)}</ol>
-              </div>
+          <div className="tiles" data-reveal>
+            {TILES.map((x) => (
+              <Link key={x.k} href={`/service/${x.k}/`} className="tile" prefetch={false}>
+                <CaseImg id={x.photo} />
+                <span className="tile-tx"><small>{x.en}</small><b>{x.t}</b><em>{x.d}</em></span>
+              </Link>
             ))}
           </div>
-          <ol className="plist plist-etc" style={{ counterReset: 'pl 12' }}>{SVC_ORDER.slice(12).map(row)}</ol>
+          <ol className="plist plist-etc">{SVC_ORDER.map(row)}</ol>
         </div>
       </section>
 

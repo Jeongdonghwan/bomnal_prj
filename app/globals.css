@@ -604,3 +604,40 @@ h1, .sh h2, .page-title, .closing h2, .area-h { font-family: var(--serif); font-
   .hero { padding: 0 0 60px; } .hero .ptop-in { padding-top: 30px; }
 }
 @media (max-width: 900px) { .page-hero { padding: 0 0 48px; } .page-hero .ptop-in { padding-top: 28px; } }
+
+/* 2026-11-30 메인 홈 — 화면 가득 사진 히어로(머리글은 사진 위에 투명) + 선언 문장 + 사진 타일 */
+.hero-full { position: relative; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; background: var(--deep); color: #fff; }
+.hf-bg { position: absolute; inset: 0; }
+.hf-bg img { width: 100%; height: 100%; object-fit: cover; animation: settle 3s var(--ease) both; }
+.hero-full::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24,33,29,.5) 0%, rgba(24,33,29,.08) 26%, rgba(24,33,29,.12) 48%, rgba(24,33,29,.82) 100%); }
+.hf-in { position: relative; z-index: 2; width: 100%; padding-top: 140px; padding-bottom: 72px; }
+.hf-eyebrow { margin: 0 0 18px; font-size: .74rem; letter-spacing: .32em; color: rgba(255,255,255,.78); }
+.hero-full h1 { margin: 0; font-size: clamp(2.2rem, 5.6vw, 4.5rem); font-weight: 600; line-height: 1.18; letter-spacing: -.04em; animation: fade 1s .1s var(--ease) both; }
+.hero-full h1 > span:first-child { display: block; }
+.hero-full .hero-sub { display: block; margin-top: 16px; font-family: 'Pretendard Variable', Pretendard, sans-serif; font-size: clamp(1rem, 1.6vw, 1.25rem); font-weight: 500; letter-spacing: -.01em; color: rgba(255,255,255,.88); }
+.hero-full .hc-sms { color: #fff; border-color: rgba(255,255,255,.6); } .hero-full .btn-text { color: #fff; }
+@media (max-width: 760px) { .hf-in { padding-bottom: 40px; } }
+html:not(.scrolled) body:has(.hero-full) .site-header { background: transparent; }
+body:has(.hero-full) .site-header { position: fixed; left: 0; right: 0; transition: background .35s, border-color .3s; }
+html:not(.scrolled) body:has(.hero-full) .site-header .logo-text b, html:not(.scrolled) body:has(.hero-full) .site-header .logo-text small,
+html:not(.scrolled) body:has(.hero-full) .site-header .nav a, html:not(.scrolled) body:has(.hero-full) .nav-m a { color: #fff; }
+html:not(.scrolled) body:has(.hero-full) .nav .nav-call { background: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); }
+html:not(.scrolled) body:has(.hero-full) .nav-m, html:not(.scrolled) body:has(.hero-full) .nav-m a + a { border-color: rgba(255,255,255,.28); }
+.statement { padding: 120px 0 40px; }
+.st-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px 72px; align-items: start; }
+.st-grid h2 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(1.7rem, 3.4vw, 2.9rem); line-height: 1.35; letter-spacing: -.04em; color: var(--navy); }
+.st-grid p { margin: 0 0 16px; font-size: 1.06rem; line-height: 1.9; color: #333d38; }
+@media (max-width: 860px) { .statement { padding: 72px 0 12px; } .st-grid { grid-template-columns: 1fr; } }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tile { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 3; color: #fff; text-decoration: none; background: var(--deep); }
+.tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.tile:hover img { transform: scale(1.05); }
+.tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24,33,29,0) 45%, rgba(24,33,29,.78) 100%); }
+.tile-tx { position: absolute; z-index: 2; left: 28px; right: 28px; bottom: 24px; display: grid; gap: 2px; }
+.tile-tx small { font-size: .72rem; letter-spacing: .26em; text-transform: uppercase; color: rgba(255,255,255,.8); }
+.tile-tx b { font-family: var(--serif); font-weight: 600; font-size: clamp(1.4rem, 2.6vw, 2.1rem); letter-spacing: -.03em; }
+.tile-tx em { font-style: normal; font-size: .9rem; color: rgba(255,255,255,.84); }
+.sec-tiles .plist-etc { margin-top: 52px; }
+@media (max-width: 700px) { .tiles { grid-template-columns: 1fr; } .tile { aspect-ratio: 16 / 11; } .tile-tx { left: 18px; right: 18px; bottom: 16px; } }
+.hero-full { min-height: min(100svh, 1100px); }
+html:not(.scrolled) body:has(.hero-full) .sticky-bar { transform: translateY(100%) !important; }
