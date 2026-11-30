@@ -28,7 +28,7 @@ const kstToday = (process.env.BUILD_DATE || new Date(Date.now() + 9 * 3600e3).to
 export const OPEN_WAVE = Number(process.env.OPEN_WAVE) ||
   Math.max(1, Math.min(drip.maxWave, Math.floor((Date.parse(kstToday) - Date.parse(drip.launch)) / 864e5 / drip.everyDays) + 1));
 
-export const UPDATED = '2026-11-29'; // 본문 개정일 — 본문·title·h1 을 바꾼 날 올린다(sitemap lastmod·화면 '최종 수정'·dateModified 가 여기서 나온다)
+export const UPDATED = '2026-11-30'; // 본문 개정일 — 본문·title·h1 을 바꾼 날 올린다(sitemap lastmod·화면 '최종 수정'·dateModified 가 여기서 나온다)
 export const MERGE_VARIANTS = true;
 
 export const tel = `tel:${CONTACT.phone.replace(/[^0-9]/g, '')}`;
