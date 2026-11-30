@@ -95,7 +95,11 @@ export default function Home() {
               </Link>
             ))}
           </div>
-          <ol className="plist plist-etc">{SVC_ORDER.map(row)}</ol>
+          <div className="ps-head">
+            <p>상품 {SVC_ORDER.length}가지 · 옆으로 넘겨 보세요</p>
+            <div className="ps-nav"><button type="button" data-scroll="-1" data-target="ps" aria-label="이전 상품"><IconArrow /></button><button type="button" data-scroll="1" data-target="ps" aria-label="다음 상품"><IconArrow /></button></div>
+          </div>
+          <ol className="pslide" id="ps">{SVC_ORDER.map(row)}</ol>
         </div>
       </section>
 
@@ -121,32 +125,35 @@ export default function Home() {
       <section className="sec sec-mist">
         <div className="wrap">
           <SectionHead no="04" title="지역·단지별 안내" sub={`K-apt 기준 수원 ${PLACES['수원'].apt?.count}개 단지, 동탄 ${PLACES['동탄'].apt?.count}개 단지의 준공 연도와 세대 수를 함께 적었습니다.`} />
-          <div className="hubs" data-reveal>
-            {cities.map((c) => (
-              <div key={c}>
-                <h3><Link href={cityPath(c)} prefetch={false}>{c} 커튼·블라인드<IconArrow /></Link></h3>
-                <ul>{hubs.filter((p) => p.city === c).slice(0, 10).map((p) => <li key={p.slug}><Link href={pagePath(p)} prefetch={false}>{p.kw}</Link></li>)}</ul>
-              </div>
+          <div className="acc" data-reveal>
+            {cities.map((c, i) => (
+              <details key={c} open={i === 0}>
+                <summary><b>{c}</b><small>아파트 단지 {PLACES[c].apt?.count}곳</small><i /></summary>
+                <p className="alinks">
+                  {hubs.filter((p) => p.city === c).slice(0, 16).map((p) => <Link key={p.slug} href={pagePath(p)} prefetch={false}>{p.kw}</Link>)}
+                  <Link className="all" href={cityPath(c)} prefetch={false}>{c} 지역·단지 전체<IconArrow /></Link>
+                </p>
+              </details>
             ))}
-            <div>
-              <h3>동네별 커튼</h3>
-              <ul>{dongs.map((p) => <li key={p.slug}><Link href={pagePath(p)} prefetch={false}>{p.kw}</Link></li>)}</ul>
-            </div>
+            <details>
+              <summary><b>동네별 커튼</b><small>{dongs.length}곳</small><i /></summary>
+              <p className="alinks">{dongs.map((p) => <Link key={p.slug} href={pagePath(p)} prefetch={false}>{p.kw}</Link>)}</p>
+            </details>
           </div>
           <p className="more-line"><Link href="/area/" prefetch={false}>지역·단지 전체 보기<IconArrow /></Link></p>
         </div>
       </section>
 
       <section className="sec" id="faq">
-        <div className="wrap">
-          <SectionHead no="05" title="자주 묻는 질문" />
-          <div className="faq">
+        <div className="wrap faq2">
+          <div className="faq2-side">
+            <SectionHead no="05" title="자주 묻는 질문" />
+            {qnas.length > 0 && <><p className="qline-h">질문별 자세한 답</p><ul className="qline">{qnas.map((x) => <li key={x.slug}><Link href={qnaPath(x)} prefetch={false}>{x.q}<IconArrow /></Link></li>)}</ul></>}
+            {posts.length > 0 && <><p className="qline-h">커튼·블라인드 궁금증 글</p><ul className="qline">{posts.map((x) => <li key={x.slug}><Link href={postPath(x)} prefetch={false}>{x.title}<IconArrow /></Link></li>)}</ul></>}
+          </div>
+          <div className="faq faq-line">
             {FAQ.map((f) => <details key={f.q} data-reveal><summary>{f.q}<i /></summary><p>{f.a}</p></details>)}
           </div>
-          {qnas.length > 0 && <div className="related home-qna">
-            <div><h3>질문별 자세한 답</h3><ul>{qnas.map((x) => <li key={x.slug}><Link href={qnaPath(x)} prefetch={false}>{x.q}<IconArrow /></Link></li>)}</ul></div>
-            {posts.length > 0 && <div><h3>커튼·블라인드 궁금증 글</h3><ul>{posts.map((x) => <li key={x.slug}><Link href={postPath(x)} prefetch={false}>{x.title}<IconArrow /></Link></li>)}</ul></div>}
-          </div>}
         </div>
       </section>
 

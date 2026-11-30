@@ -640,3 +640,45 @@ html:not(.scrolled) body:has(.hero-full) .nav-m, html:not(.scrolled) body:has(.h
 @media (max-width: 700px) { .tiles { grid-template-columns: 1fr; } .tile { aspect-ratio: 16 / 11; } .tile-tx { left: 18px; right: 18px; bottom: 16px; } }
 .hero-full { min-height: min(100svh, 1100px); }
 html:not(.scrolled) body:has(.hero-full) .sticky-bar { transform: translateY(100%) !important; }
+
+/* 2026-11-30 메인 홈 세 구역 — 가로 넘김(상품), 접이식(지역), 2단(질문). 링크는 접혀 있어도 HTML 에 있다 */
+.ps-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 52px 0 0; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
+.ps-head p { margin: 0; font-size: .92rem; color: var(--muted); }
+.ps-nav { display: flex; gap: 6px; }
+.ps-nav button { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--navy); background: transparent; color: var(--navy); border-radius: var(--r); cursor: pointer; transition: background .2s, color .2s; }
+.ps-nav button:hover { background: var(--navy); color: #fff; }
+.ps-nav button:first-child svg { transform: rotate(180deg); }
+.pslide { list-style: none; margin: 0; padding: 0 0 14px; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; counter-reset: ps; scrollbar-width: thin; }
+.pslide li { counter-increment: ps; flex: 0 0 min(78vw, 290px); scroll-snap-align: start; display: flex; flex-direction: column; padding: 24px 26px 8px 0; margin-right: 26px; border-right: 1px solid var(--line); }
+.pslide li::before { content: counter(ps, decimal-leading-zero); font-family: var(--mono); font-size: .8rem; color: var(--sky); margin-bottom: 12px; }
+.pslide li > a:first-of-type { display: grid; gap: 6px; text-decoration: none; flex: 1; align-content: start; }
+.pslide b { font-family: var(--serif); font-weight: 700; font-size: 1.28rem; letter-spacing: -.03em; color: var(--navy); }
+.pslide span { font-size: .95rem; line-height: 1.65; color: var(--ink); }
+.pslide em { font-style: normal; font-size: .84rem; color: var(--muted); }
+.pslide .plist-kw { align-self: flex-start; margin: 18px 0 8px; }
+.acc { border-top: 1px solid var(--ink); }
+.acc details { border-bottom: 1px solid var(--line); }
+.acc summary { list-style: none; cursor: pointer; position: relative; display: flex; align-items: baseline; gap: 14px; padding: 24px 44px 24px 0; }
+.acc summary::-webkit-details-marker { display: none; }
+.acc summary b { font-family: var(--serif); font-weight: 700; font-size: clamp(1.25rem, 2.4vw, 1.6rem); letter-spacing: -.03em; color: var(--navy); }
+.acc summary small { font-size: .88rem; color: var(--muted); }
+.acc summary i { position: absolute; right: 4px; top: 50%; width: 16px; height: 16px; margin-top: -8px; }
+.acc summary i::before, .acc summary i::after { content: ''; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: var(--navy); transition: transform .35s var(--ease); }
+.acc summary i::after { transform: rotate(90deg); }
+.acc details[open] summary i::after { transform: rotate(0); }
+.alinks { margin: 0; padding: 0 0 26px; display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.alinks a { font-size: .95rem; text-decoration: none; padding-bottom: 2px; border-bottom: 1px solid var(--line); transition: color .2s, border-color .2s; }
+.alinks a:hover { color: var(--sky); border-color: currentColor; }
+.alinks a.all { font-weight: 700; color: var(--sky); border-color: currentColor; display: inline-flex; align-items: center; gap: 6px; }
+.faq2 { display: grid; grid-template-columns: .8fr 1.2fr; gap: 24px 72px; align-items: start; }
+.faq2-side { position: sticky; top: 96px; }
+.faq2 .sh { margin-bottom: 8px; }
+.qline-h { margin: 30px 0 6px; font-size: .78rem; font-weight: 700; letter-spacing: .14em; color: var(--sky); }
+.qline { list-style: none; margin: 0; padding: 0; }
+.qline a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-size: .94rem; transition: padding .3s var(--ease), color .2s; }
+.qline a:hover { padding-left: 6px; color: var(--sky); }
+.qline svg { flex: none; color: var(--sky); }
+.faq-line { max-width: none; margin: 0; border-top: 1px solid var(--ink); }
+.faq-line details { background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 0; margin: 0; }
+.faq-line summary { padding: 24px 44px 24px 0; font-size: 1.1rem; }
+@media (max-width: 860px) { .faq2 { grid-template-columns: 1fr; } .faq2-side { position: static; } .faq2 .faq-line { order: 2; } }
