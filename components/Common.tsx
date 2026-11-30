@@ -41,7 +41,9 @@ export const CaseImg = ({ id, className, lazy = true }: { id: string; className?
 export const casesByTag = (tag: string, n = 99): Case[] => CASES.filter((c) => c.tags.includes(tag)).slice(0, n);
 
 // 페이지 최상단 사진 — 'top' 태그 사진 가운데 슬러그 해시로. 상품 묶음(tag)이 맞는 사진이 있으면 그 안에서
+const FIXED: Record<string, string> = { home: 'w093', about: 'w115', area: 'w028' };  // 고정 페이지는 사람이 고른 거실 사진
 export const pickPhoto = (seed: string, tag?: string) => {
+  if (FIXED[seed]) return FIXED[seed];
   const tops = casesByTag('top');
   const fit = tag ? tops.filter((c) => c.tags.includes(tag)) : [];
   const pool = fit.length ? fit : tops.length ? tops : CASES;
@@ -64,15 +66,8 @@ export const SectionHead = ({ no, title, sub }: { no?: string; title: string; su
   </header>
 );
 
-// 로고: 창틀 위에서 내려오는 커튼 주름 선
-export const LogoMark = () => (
-  <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true" className="logo-img">
-    <rect width="40" height="40" fill="#26332d" />
-    <path d="M17 10c0 8-3 12-3 20h12c0-8-3-12-3-20z" fill="#b5533c" />
-    <path d="M8 10h24" stroke="#fff" strokeWidth="2.2" strokeLinecap="square" />
-    <path d="M12 10v20M17 10c0 8-3 12-3 20M23 10c0 8 3 12 3 20M28 10v20" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
-  </svg>
-);
+// 로고: 상호 첫 글자(세리프) + 아래 벽돌색 선
+export const LogoMark = () => <span className="logo-mark" aria-hidden="true">봄</span>;
 
 const NAV = [['/service/', '상품 안내'], ['/cases/', '시공 사례'], ['/qna/', 'Q&A'], ['/area/', '지역·단지']] as const;
 

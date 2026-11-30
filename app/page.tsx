@@ -26,6 +26,11 @@ const FAQ = [
   { q: '커튼과 블라인드를 같이 맞출 수 있나요?', a: '맞출 수 있습니다. 한 번 방문에 집 전체 창을 재고, 방마다 커튼과 블라인드를 나눠 견적을 냅니다.' },
 ];
 
+const GROUPS = [
+  { t: '커튼', from: 0, to: 6, photo: 'w083' },
+  { t: '블라인드', from: 6, to: 12, photo: 'w043' },
+];
+
 const FLOW = [
   { t: '전화 예약', d: '주소와 원하는 날짜를 알려 주시면 방문 시간을 정합니다.' },
   { t: '방문 실측 · 샘플 확인', d: '창 가로·세로와 커튼박스 깊이를 재고, 샘플을 벽지·바닥 옆에 대어 봅니다.' },
@@ -41,6 +46,15 @@ export default function Home() {
   const carousel = hubs.slice(0, 30);
   const svcLink = (k: string) => OPEN_PAGES.find((p) => p.place === '수원' && p.service === k);
   const rail = casesByTag('top', 10);
+  const row = (k: string) => {
+    const p = svcLink(k);
+    return (
+      <li key={k}>
+        <Link href={`/service/${k}/`} prefetch={false}><b>{SVC[k].name}</b><span>{SVC[k].one}</span><em>{SVC[k].rooms}</em></Link>
+        {p && <Link className="plist-kw" href={pagePath(p)} prefetch={false}>{p.kw}<IconArrow /></Link>}
+      </li>
+    );
+  };
   const dongs = OPEN_PAGES.filter((p) => (p.unit === '동' || p.unit === '생활권') && p.word === '커튼').slice(0, 24);
 
   return (
@@ -59,17 +73,15 @@ export default function Home() {
       <section className="sec">
         <div className="wrap">
           <SectionHead no="01" title="다루는 상품" sub="네이버 플레이스 메뉴와 블로그 시공 후기에 있는 상품만 적었습니다." />
-          <ol className="plist reveal-group" data-reveal>
-            {SVC_ORDER.map((k) => {
-              const p = svcLink(k);
-              return (
-                <li key={k}>
-                  <Link href={`/service/${k}/`} prefetch={false}><b>{SVC[k].name}</b><span>{SVC[k].one}</span><em>{SVC[k].rooms}</em></Link>
-                  {p && <Link className="plist-kw" href={pagePath(p)} prefetch={false}>{p.kw}<IconArrow /></Link>}
-                </li>
-              );
-            })}
-          </ol>
+          <div className="pgroups" data-reveal>
+            {GROUPS.map((g) => (
+              <div key={g.t}>
+                <figure className="pg-ph"><CaseImg id={g.photo} /><figcaption>{g.t}</figcaption></figure>
+                <ol className="plist" style={{ counterReset: `pl ${g.from}` }}>{SVC_ORDER.slice(g.from, g.to).map(row)}</ol>
+              </div>
+            ))}
+          </div>
+          <ol className="plist plist-etc" style={{ counterReset: 'pl 12' }}>{SVC_ORDER.slice(12).map(row)}</ol>
         </div>
       </section>
 
