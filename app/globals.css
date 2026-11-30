@@ -684,7 +684,6 @@ html:not(.scrolled) body:has(.hero-full) .sticky-bar { transform: translateY(100
 @media (max-width: 860px) { .faq2 { grid-template-columns: 1fr; } .faq2-side { position: static; } .faq2 .faq-line { order: 2; } }
 
 /* ---------- 히어로 시안 B (2026-11-30) — 밝은 바탕 + 큰 명조 제목 + 사진 두 장 겹침 + 사실 세 칸 ---------- */
-.sian-bar { margin: 0; padding: 14px 24px; background: #111; color: #fff; font-family: inherit; font-size: 1rem; font-weight: 700; letter-spacing: 0; text-align: center; }
 .hv { background: var(--mist); color: var(--ink); overflow: hidden; }
 .hv-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 72px; align-items: center; padding-top: 84px; padding-bottom: 96px; }
 .hv-eyebrow { margin: 0 0 22px; font-size: .74rem; letter-spacing: .32em; color: var(--sky); }
@@ -708,3 +707,23 @@ html:not(.scrolled) body:has(.hero-full) .sticky-bar { transform: translateY(100
   .hv-ph { order: -1; margin: 0 -16px; padding: 0 0 44px 0; } .hv-p1 img { aspect-ratio: 5 / 4; } .hv-p2 { left: 16px; width: 44%; border-width: 6px; }
   .hv-facts { grid-template-columns: 1fr; } .hv-facts div, .hv-facts div + div { padding: 12px 0; border-left: 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; } .hv-facts dd { margin: 0; }
 }
+
+/* 시안 비교 페이지 — 버튼(라디오)으로 A·B 전환 */
+.sian-r { position: absolute; opacity: 0; pointer-events: none; }
+.sian-b { display: none; }
+#vb:checked ~ .sian-a { display: none; } #vb:checked ~ .sian-b { display: block; }
+.sian-sw { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 80; display: flex; align-items: center; gap: 6px; padding: 8px; background: #111; border-radius: 14px; box-shadow: 0 16px 40px rgba(0,0,0,.35); }
+.sian-sw h1 { margin: 0; padding: 0 14px 0 10px; font-family: inherit; font-size: .86rem; font-weight: 700; letter-spacing: 0; color: rgba(255,255,255,.7); white-space: nowrap; }
+.sian-sw label { padding: 12px 26px; border-radius: 9px; font-size: 1rem; font-weight: 800; color: #fff; cursor: pointer; white-space: nowrap; transition: background .2s, color .2s; }
+.sian-sw label:hover { background: rgba(255,255,255,.14); }
+#va:checked ~ .sian-sw label[for="va"], #vb:checked ~ .sian-sw label[for="vb"] { background: #fff; color: #111; }
+#va:focus-visible ~ .sian-sw label[for="va"], #vb:focus-visible ~ .sian-sw label[for="vb"] { outline: 2px solid #6ea0ff; outline-offset: 2px; }
+@media (max-width: 899px) { .sian-sw { bottom: 96px; } .sian-sw h1 { display: none; } }
+body:has(.sian) .sticky-bar { display: none; }
+
+/* 시안 B 를 볼 때는 머리글을 사진 위 투명이 아니라 보통 흰 머리글로 */
+html body:has(#vb:checked) .site-header { position: sticky; background: var(--paper); }
+html body:has(#vb:checked) .site-header .logo-text b, html body:has(#vb:checked) .site-header .nav a:not(.nav-call), html body:has(#vb:checked) .nav-m a { color: var(--navy); }
+html body:has(#vb:checked) .site-header .logo-text small { color: var(--muted); }
+html body:has(#vb:checked) .nav .nav-call { background: var(--navy); box-shadow: none; color: #fff; }
+html body:has(#vb:checked) .nav-m, html body:has(#vb:checked) .nav-m a + a { border-color: var(--line); }
